@@ -1,0 +1,143 @@
+[
+  {
+    "id": "enterprise-web-platform",
+    "slug": "enterprise-web-platform",
+    "title": "Enterprise Web Platform",
+    "category": "Web Development",
+    "year": "2026",
+    "description": "High-speed modular web platform built for modern teams with responsive layouts, dynamic workflows, and accessible UI.",
+    "thumbnail": "/media/work-atrium.png",
+    "coverImage": "/media/work-atrium.png",
+    "screenshots": [
+      "/media/work-atrium.png",
+      "/media/products-dashboard.png"
+    ],
+    "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
+    "liveUrl": "https://example.com",
+    "githubUrl": "https://github.com/example/project-01",
+    "featured": true,
+    "details": {
+      "overview": "A modular enterprise web platform designed for fast workflows, clear information hierarchy, and seamless responsiveness across devices.",
+      "challenge": "Describe the core technical or UX challenge solved by this project.",
+      "solution": "Explain the frontend architecture, performance optimizations, and design system choices used.",
+      "deliverables": ["Web Application", "Design System", "Performance Tuning"]
+    }
+  },
+  {
+    "id": "cross-platform-mobile-app",
+    "slug": "cross-platform-mobile-app",
+    "title": "Cross-Platform Mobile App",
+    "category": "Mobile Apps",
+    "year": "2026",
+    "description": "Fluid mobile application crafted for smooth gesture interactions, responsive navigation, and offline-ready reliability.",
+    "thumbnail": "/media/wave-ribbons.png",
+    "coverImage": "/media/wave-ribbons.png",
+    "screenshots": [
+      "/media/wave-ribbons.png",
+      "/media/hero-ribbon.png"
+    ],
+    "technologies": ["React Native", "TypeScript", "REST API", "Figma"],
+    "liveUrl": "https://example.com",
+    "featured": true,
+    "details": {
+      "overview": "A fluid cross-platform mobile experience focused on smooth gesture interactions, reliable offline support, and effortless onboarding.",
+      "challenge": "Describe onboarding, offline sync, or cross-platform consistency challenges.",
+      "solution": "Explain the mobile navigation architecture and reusable component kit.",
+      "deliverables": ["iOS & Android App", "Interactive Prototype", "UI Kit"]
+    }
+  },
+  {
+    "id": "ai-workflow-automation",
+    "slug": "ai-workflow-automation",
+    "title": "AI Workflow Automation",
+    "category": "AI Solutions",
+    "year": "2025",
+    "description": "Intelligent document processing and workflow automation workspace designed to streamline repetitive team operations.",
+    "thumbnail": "/media/work-2.jpg",
+    "coverImage": "/media/work-2.jpg",
+    "screenshots": [
+      "/media/work-2.jpg",
+      "/media/products-dashboard.png"
+    ],
+    "technologies": ["Next.js", "Python", "OpenAI API", "Tailwind CSS"],
+    "liveUrl": "https://example.com",
+    "githubUrl": "https://github.com/example/project-03",
+    "featured": true,
+    "details": {
+      "overview": "An intelligent document processing and workflow automation workspace built to reduce manual overhead and accelerate team execution.",
+      "challenge": "Explain how structured automation reduced manual processing friction.",
+      "solution": "Describe the prompt pipeline, UI review flows, and dashboard design.",
+      "deliverables": ["AI Dashboard", "Workflow Engine", "API Integration"]
+    }
+  },
+  {
+    "id": "product-design-system",
+    "slug": "product-design-system",
+    "title": "Product Design System",
+    "category": "UI/UX Design",
+    "year": "2025",
+    "description": "Scalable component library and motion specification bringing visual consistency across multi-product web experiences.",
+    "thumbnail": "/media/work-3.jpg",
+    "coverImage": "/media/work-3.jpg",
+    "screenshots": [
+      "/media/work-3.jpg",
+      "/media/about-bust.png"
+    ],
+    "technologies": ["Figma", "React", "Storybook", "GSAP"],
+    "liveUrl": "https://example.com",
+    "featured": true,
+    "details": {
+      "overview": "A scalable multi-brand design system unifying UI components, accessible tokens, and motion guidelines across web products.",
+      "challenge": "Detail how fragmented UI patterns were unified into reusable primitives.",
+      "solution": "Highlight accessible tokens, documentation, and interactive prototypes.",
+      "deliverables": ["Figma Library", "React Components", "Motion Guidelines"]
+    }
+  },
+  {
+    "id": "analytics-command-dashboard",
+    "slug": "analytics-command-dashboard",
+    "title": "Analytics Command Dashboard",
+    "category": "Web Development",
+    "year": "2026",
+    "description": "Real-time reporting interface with crisp visual hierarchy, interactive filters, and fast client-side state updates.",
+    "thumbnail": "/media/products-dashboard.png",
+    "coverImage": "/media/products-dashboard.png",
+    "screenshots": [
+      "/media/products-dashboard.png",
+      "/media/work-atrium.png"
+    ],
+    "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Charts"],
+    "liveUrl": "https://example.com",
+    "featured": false,
+    "details": {
+      "overview": "A real-time analytics command center featuring crisp data visualization, instant filtering, and responsive layout density.",
+      "challenge": "Describe presenting dense metrics cleanly across desktop and mobile screens.",
+      "solution": "Explain the responsive card grid, filtering UX, and rendering performance.",
+      "deliverables": ["Dashboard UI", "Responsive Charts", "Design Tokens"]
+    }
+  },
+  {
+    "id": "brand-motion-showcase",
+    "slug": "brand-motion-showcase",
+    "title": "Interactive Brand Showcase",
+    "category": "UI/UX Design",
+    "year": "2025",
+    "description": "Editorial web experience combining scroll-driven choreography, bold typography, and minimal monochrome aesthetics.",
+    "thumbnail": "/media/hero-ribbon.png",
+    "coverImage": "/media/hero-ribbon.png",
+    "screenshots": [
+      "/media/hero-ribbon.png",
+      "/media/wave-ribbons.png"
+    ],
+    "technologies": ["Next.js", "GSAP", "Lenis", "Tailwind CSS"],
+    "liveUrl": "https://example.com",
+    "githubUrl": "https://github.com/example/project-06",
+    "featured": false,
+    "details": {
+      "overview": "An editorial interactive web showcase blending scroll-driven GSAP choreography, bold typography, and minimal monochrome aesthetics.",
+      "challenge": "Balance expressive scroll animation with fast load times and reduced-motion support.",
+      "solution": "Use GPU-only transforms, ScrollTrigger matchMedia, and optimized Next.js media.",
+      "deliverables": ["Marketing Site", "GSAP Choreography", "Responsive Layout"]
+    }
+  }
+]
