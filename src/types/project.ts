@@ -12,8 +12,8 @@ export interface Project {
   category: string
   year?: string
   description: string
-  thumbnail: string
-  coverImage: string
+  thumbnail?: string
+  coverImage?: string
   screenshots?: string[]
   technologies: string[]
   liveUrl?: string

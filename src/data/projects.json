@@ -1,5 +1,45 @@
 [
   {
+    "id": "green-hardwares",
+    "slug": "green-hardwares",
+    "title": "Green Hardwares",
+    "category": "Web Development",
+    "year": "2026",
+    "description": "Modern hardware store website showcasing products, categories, and direct customer inquiry experience.",
+    "thumbnail": "",
+    "coverImage": "",
+    "screenshots": [],
+    "technologies": ["Web", "Responsive UI", "E-Commerce"],
+    "liveUrl": "https://www.greenhardwares.in/",
+    "featured": true,
+    "details": {
+      "overview": "Live business website built for Green Hardwares with clean product browsing, fast loading, and mobile-friendly navigation.",
+      "challenge": "Present a wide hardware catalog cleanly across desktop and mobile devices.",
+      "solution": "Built a fast, structured web storefront focused on clarity and easy product discovery.",
+      "deliverables": ["Business Website", "Responsive Design", "Live Deployment"]
+    }
+  },
+  {
+    "id": "photo-studio",
+    "slug": "photo-studio",
+    "title": "Photo Studio",
+    "category": "UI/UX Design",
+    "year": "2026",
+    "description": "Minimal photography studio showcase website crafted to highlight visual storytelling, galleries, and bookings.",
+    "thumbnail": "",
+    "coverImage": "",
+    "screenshots": [],
+    "technologies": ["HTML", "CSS", "JavaScript", "Responsive UI"],
+    "liveUrl": "https://rvkarthi.github.io/photostudio1/",
+    "featured": true,
+    "details": {
+      "overview": "Live portfolio and showcase website for a photography studio featuring visual-first layouts and smooth browsing.",
+      "challenge": "Keep the photography front and center without visual clutter.",
+      "solution": "Designed a clean editorial layout with balanced typography and fast gallery presentation.",
+      "deliverables": ["Portfolio Website", "Gallery Layout", "Mobile Optimization"]
+    }
+  },
+  {
     "id": "enterprise-web-platform",
     "slug": "enterprise-web-platform",
     "title": "Enterprise Web Platform",
@@ -62,7 +102,7 @@
     "technologies": ["Next.js", "Python", "OpenAI API", "Tailwind CSS"],
     "liveUrl": "https://example.com",
     "githubUrl": "https://github.com/example/project-03",
-    "featured": true,
+    "featured": false,
     "details": {
       "overview": "An intelligent document processing and workflow automation workspace built to reduce manual overhead and accelerate team execution.",
       "challenge": "Explain how structured automation reduced manual processing friction.",
@@ -85,59 +125,12 @@
     ],
     "technologies": ["Figma", "React", "Storybook", "GSAP"],
     "liveUrl": "https://example.com",
-    "featured": true,
+    "featured": false,
     "details": {
       "overview": "A scalable multi-brand design system unifying UI components, accessible tokens, and motion guidelines across web products.",
       "challenge": "Detail how fragmented UI patterns were unified into reusable primitives.",
       "solution": "Highlight accessible tokens, documentation, and interactive prototypes.",
       "deliverables": ["Figma Library", "React Components", "Motion Guidelines"]
-    }
-  },
-  {
-    "id": "analytics-command-dashboard",
-    "slug": "analytics-command-dashboard",
-    "title": "Analytics Command Dashboard",
-    "category": "Web Development",
-    "year": "2026",
-    "description": "Real-time reporting interface with crisp visual hierarchy, interactive filters, and fast client-side state updates.",
-    "thumbnail": "/media/products-dashboard.png",
-    "coverImage": "/media/products-dashboard.png",
-    "screenshots": [
-      "/media/products-dashboard.png",
-      "/media/work-atrium.png"
-    ],
-    "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Charts"],
-    "liveUrl": "https://example.com",
-    "featured": false,
-    "details": {
-      "overview": "A real-time analytics command center featuring crisp data visualization, instant filtering, and responsive layout density.",
-      "challenge": "Describe presenting dense metrics cleanly across desktop and mobile screens.",
-      "solution": "Explain the responsive card grid, filtering UX, and rendering performance.",
-      "deliverables": ["Dashboard UI", "Responsive Charts", "Design Tokens"]
-    }
-  },
-  {
-    "id": "brand-motion-showcase",
-    "slug": "brand-motion-showcase",
-    "title": "Interactive Brand Showcase",
-    "category": "UI/UX Design",
-    "year": "2025",
-    "description": "Editorial web experience combining scroll-driven choreography, bold typography, and minimal monochrome aesthetics.",
-    "thumbnail": "/media/hero-ribbon.png",
-    "coverImage": "/media/hero-ribbon.png",
-    "screenshots": [
-      "/media/hero-ribbon.png",
-      "/media/wave-ribbons.png"
-    ],
-    "technologies": ["Next.js", "GSAP", "Lenis", "Tailwind CSS"],
-    "liveUrl": "https://example.com",
-    "githubUrl": "https://github.com/example/project-06",
-    "featured": false,
-    "details": {
-      "overview": "An editorial interactive web showcase blending scroll-driven GSAP choreography, bold typography, and minimal monochrome aesthetics.",
-      "challenge": "Balance expressive scroll animation with fast load times and reduced-motion support.",
-      "solution": "Use GPU-only transforms, ScrollTrigger matchMedia, and optimized Next.js media.",
-      "deliverables": ["Marketing Site", "GSAP Choreography", "Responsive Layout"]
     }
   }
 ]

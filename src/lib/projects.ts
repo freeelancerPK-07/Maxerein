@@ -3,7 +3,9 @@ import type { Project } from '../types/project'
 
 export const FALLBACK_IMAGE = '/media/work-atrium.png'
 
-const normalizedProjects: Project[] = (Array.isArray(rawProjects) ? (rawProjects as Array<Partial<Project>>) : [])
+const normalizedProjects: Project[] = (
+  Array.isArray(rawProjects) ? (rawProjects as Array<Partial<Project>>) : []
+)
   .filter((item): item is Partial<Project> & { id: string; title: string } =>
     Boolean(item && typeof item === 'object' && item.id && item.title)
   )
@@ -13,7 +15,7 @@ const normalizedProjects: Project[] = (Array.isArray(rawProjects) ? (rawProjects
       .replace(/[^a-z0-9-]+/g, '-')
       .replace(/^-|-$/g, '')
 
-    const thumbnail = isSafeImagePath(item.thumbnail) ? item.thumbnail : FALLBACK_IMAGE
+    const thumbnail = isSafeImagePath(item.thumbnail) ? item.thumbnail : ''
     const coverImage = isSafeImagePath(item.coverImage) ? item.coverImage : thumbnail
     const screenshots = Array.isArray(item.screenshots)
       ? item.screenshots.filter(isSafeImagePath)
@@ -23,14 +25,16 @@ const normalizedProjects: Project[] = (Array.isArray(rawProjects) ? (rawProjects
       id: item.id,
       slug,
       title: item.title,
-      category: item.category || 'Uncategorized',
+      category: item.category || 'Web Development',
       year: item.year || '',
       description: item.description || '',
       thumbnail,
       coverImage,
-      screenshots: screenshots.length > 0 ? screenshots : [coverImage],
+      screenshots,
       technologies: Array.isArray(item.technologies)
-        ? item.technologies.filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
+        ? item.technologies.filter(
+            (t): t is string => typeof t === 'string' && t.trim().length > 0
+          )
         : [],
       liveUrl: isSafeHttpUrl(item.liveUrl) ? item.liveUrl : undefined,
       githubUrl: isSafeHttpUrl(item.githubUrl) ? item.githubUrl : undefined,
@@ -39,7 +43,9 @@ const normalizedProjects: Project[] = (Array.isArray(rawProjects) ? (rawProjects
         overview: item.details?.overview || item.description || '',
         challenge: item.details?.challenge || '',
         solution: item.details?.solution || '',
-        deliverables: Array.isArray(item.details?.deliverables) ? item.details.deliverables : [],
+        deliverables: Array.isArray(item.details?.deliverables)
+          ? item.details.deliverables
+          : [],
       },
     }
   })
@@ -68,7 +74,9 @@ export function getProjectBySlug(slug: string): Project | undefined {
 }
 
 export function getProjectCategories(): string[] {
-  const unique = Array.from(new Set(normalizedProjects.map((p) => p.category).filter(Boolean)))
+  const unique = Array.from(
+    new Set(normalizedProjects.map((p) => p.category).filter(Boolean))
+  )
   return ['All', ...unique]
 }
 

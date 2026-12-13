@@ -112,16 +112,44 @@ export default async function ProjectDetailPage({
         </div>
       </header>
 
-      {/* Cover Image */}
-      <div className="relative mb-14 h-[340px] w-full overflow-hidden rounded-[28px] border border-black/[0.08] bg-[#F2F2EE] shadow-[0_24px_70px_rgba(17,17,19,0.06)] sm:h-[480px] lg:h-[600px]">
-        <Image
-          src={project.coverImage}
-          alt={project.title}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+      {/* Cover Image or Live Browser Preview */}
+      <div className="relative mb-14 h-[380px] w-full overflow-hidden rounded-[28px] border border-black/[0.08] bg-[#111113] shadow-[0_24px_70px_rgba(17,17,19,0.06)] sm:h-[520px] lg:h-[640px]">
+        {project.coverImage ? (
+          <Image
+            src={project.coverImage}
+            alt={project.title}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        ) : project.liveUrl ? (
+          <div className="flex h-full w-full flex-col">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#18181C] px-5 py-3">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#C4F82A]" />
+              </div>
+              <span className="truncate px-4 text-xs text-white/75">{project.liveUrl}</span>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#C4F82A] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#111113]"
+              >
+                Open Live
+              </a>
+            </div>
+            <iframe
+              src={project.liveUrl}
+              title={project.title}
+              className="h-full w-full flex-1 border-0 bg-white"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            />
+          </div>
+        ) : null}
       </div>
 
       {/* Overview & Technologies */}
