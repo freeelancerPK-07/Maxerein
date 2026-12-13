@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { gsap, useGSAP } from '../../lib/gsap'
+import { useEffect, useRef, useState } from 'react'
+import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap'
 import { clientTestimonials } from '../../data/clients'
 
 const CARD_TONES = {
@@ -10,19 +10,29 @@ const CARD_TONES = {
   lime: 'bg-[#EFF8DA]',
 }
 
-// Crisp pixel offsets so xPercent(-50) and x never collide in GSAP
+// Explicit desktop fan bouquet coordinates (also applied as CSS fallback so cards never collapse into a pile)
 const FAN_POSITIONS = [
-  { x: -330, y: -20, rotate: -9, z: 2 },  // far left
-  { x: 0, y: -135, rotate: -1, z: 1 },    // top center
-  { x: 330, y: -15, rotate: 9, z: 2 },    // far right
-  { x: -175, y: 120, rotate: -11, z: 4 }, // bottom left front
-  { x: 185, y: 112, rotate: 8, z: 3 },    // bottom right front
+  { x: -330, y: -20, rotate: -9, z: 2 },   // far left
+  { x: 0, y: -135, rotate: -1, z: 1 },     // top center
+  { x: 330, y: -15, rotate: 9, z: 2 },     // far right
+  { x: -175, y: 120, rotate: -11, z: 4 },  // bottom left front
+  { x: 185, y: 112, rotate: 8, z: 3 },     // bottom right front
 ]
 
 export function ClientsSection() {
   const sectionRef = useRef(null)
   const cardRefs = useRef([])
   const [activeId, setActiveId] = useState(null)
+
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh()
+    if (document.readyState === 'complete') {
+      refresh()
+    } else {
+      window.addEventListener('load', refresh, { once: true })
+    }
+    return () => window.removeEventListener('load', refresh)
+  }, [])
 
   useGSAP(
     () => {
@@ -32,7 +42,7 @@ export function ClientsSection() {
         const cards = cardRefs.current.filter(Boolean)
 
         gsap.from('.clients-title-reveal', {
-          y: 28,
+          y: 24,
           opacity: 0,
           duration: 0.75,
           ease: 'power3.out',
@@ -43,50 +53,45 @@ export function ClientsSection() {
           },
         })
 
-        // Single clean scroll-driven timeline fanning all 5 cards smoothly apart
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '.fan-deck-stage',
-            start: 'top 90%',
-            end: 'center 42%',
-            scrub: 0.65,
-            invalidateOnRefresh: true,
-          },
-        })
-
+        // Always lock base fanned coordinates first, then subtly animate outward on scroll
         cards.forEach((card, i) => {
           const target = FAN_POSITIONS[i % FAN_POSITIONS.length]
-          tl.fromTo(
-            card,
-            {
-              xPercent: -50,
-              yPercent: -50,
-              x: 0,
-              y: 40,
-              rotation: 0,
-              scale: 0.88,
+          gsap.set(card, {
+            xPercent: -50,
+            yPercent: -50,
+            x: target.x,
+            y: target.y,
+            rotation: target.rotate,
+            opacity: 1,
+          })
+
+          gsap.from(card, {
+            x: target.x * 0.45,
+            y: target.y * 0.45 + 50,
+            rotation: target.rotate * 0.25,
+            scale: 0.92,
+            duration: 0.9,
+            ease: 'power3.out',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: '.fan-deck-stage',
+              start: 'top 85%',
+              end: 'center 48%',
+              scrub: 0.65,
+              invalidateOnRefresh: true,
             },
-            {
-              xPercent: -50,
-              yPercent: -50,
-              x: target.x,
-              y: target.y,
-              rotation: target.rotate,
-              scale: 1,
-              ease: 'power2.out',
-            },
-            0
-          )
+          })
         })
       })
 
       mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
         gsap.from('.mobile-quote-card', {
-          y: 28,
+          y: 24,
           opacity: 0,
           duration: 0.65,
           stagger: 0.08,
           ease: 'power3.out',
+          immediateRender: false,
           scrollTrigger: {
             trigger: '.mobile-deck-grid',
             start: 'top 85%',
@@ -110,7 +115,7 @@ export function ClientsSection() {
       y: base.y - 18,
       rotation: 0,
       scale: 1.06,
-      duration: 0.38,
+      duration: 0.35,
       ease: 'power3.out',
       overwrite: 'auto',
     })
@@ -126,7 +131,7 @@ export function ClientsSection() {
       y: base.y,
       rotation: base.rotate,
       scale: 1,
-      duration: 0.45,
+      duration: 0.42,
       ease: 'power3.out',
       overwrite: 'auto',
     })
@@ -148,11 +153,11 @@ export function ClientsSection() {
           </h2>
         </div>
 
-        {/* Desktop: Smooth Scroll-Driven + Interactive Hover Fanned Deck */}
+        {/* Desktop: Fanned Deck with guaranteed CSS fallback positions */}
         <div className="fan-deck-stage relative mx-auto hidden h-[640px] w-full max-w-[1280px] lg:block">
           {clientTestimonials.map((item, idx) => {
             const isActive = activeId === item.id
-            const baseZ = FAN_POSITIONS[idx % FAN_POSITIONS.length].z
+            const pos = FAN_POSITIONS[idx % FAN_POSITIONS.length]
             const toneClass = CARD_TONES[item.tone] || CARD_TONES.mint
 
             return (
@@ -163,7 +168,10 @@ export function ClientsSection() {
                 }}
                 onMouseEnter={() => handleEnter(idx, item.id)}
                 onMouseLeave={() => handleLeave(idx)}
-                style={{ zIndex: isActive ? 40 : baseZ }}
+                style={{
+                  zIndex: isActive ? 40 : pos.z,
+                  transform: `translate(calc(-50% + ${pos.x}px), calc(-50% + ${pos.y}px)) rotate(${pos.rotate}deg)`,
+                }}
                 className={`fan-quote-card absolute top-1/2 left-1/2 w-[310px] xl:w-[340px] cursor-pointer rounded-2xl ${toneClass} p-8 border border-white/80 transition-shadow duration-300 will-change-transform ${
                   isActive
                     ? 'shadow-[0_30px_70px_rgba(17,17,19,0.18)]'
