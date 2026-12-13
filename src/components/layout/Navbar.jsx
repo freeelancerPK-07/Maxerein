@@ -9,6 +9,7 @@ import { MagneticButton } from '../ui/MagneticButton'
 import { FullscreenMenu } from './FullscreenMenu'
 
 const NAV_LINKS = [
+  { label: 'Home', to: '/' },
   { label: 'Products', to: '/products' },
   { label: 'Works', to: '/works' },
   { label: 'About', to: '/about' },

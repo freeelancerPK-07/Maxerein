@@ -29,3 +29,5 @@ Thumbs.db
 
 # duplicate root videos already copied to public/videos/
 /*.mp4
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
