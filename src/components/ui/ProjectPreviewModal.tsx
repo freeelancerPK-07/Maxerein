@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { X, Monitor, Smartphone, ExternalLink } from 'lucide-react'
 import type { Project } from '../../types/project'
 
@@ -11,6 +12,11 @@ interface ProjectPreviewModalProps {
 
 export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalProps) {
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop')
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     if (!project) return undefined
@@ -26,14 +32,14 @@ export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalPro
     }
   }, [project, onClose])
 
-  if (!project || !project.liveUrl) return null
+  if (!mounted || !project || !project.liveUrl) return null
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`Live preview of ${project.title}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -125,7 +131,8 @@ export function ProjectPreviewModal({ project, onClose }: ProjectPreviewModalPro
           If the site blocks embedded previews, click &ldquo;Open Live&rdquo; above to view it directly in a new tab.
         </p>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
